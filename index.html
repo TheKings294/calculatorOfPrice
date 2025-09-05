@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculateur Prix — Chef Privé (Micro-entreprise)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Calculateur prix — Chef privé (Micro-entreprise)</h1>
+        <p class="lead">Entre tes coûts & temps → le site te donne le prix HT/TTC et un détail des charges.</p>
+      </div>
+      <div style="margin-left:auto">
+        <span class="tag">Micro-entreprise</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT : Inputs -->
+      <div class="card">
+        <h3>1) Entrées</h3>
+
+        <label>Coût matières premières (€)</label>
+        <input id="matiere" type="number" min="0" step="0.01" value="85">
+
+        <label style="margin-top:10px">Frais déplacement (€)</label>
+        <input id="deplacement" type="number" min="0" step="0.01" value="10">
+
+        <label style="margin-top:10px">Frais divers (emballages, boissons...) (€)</label>
+        <input id="divers" type="number" min="0" step="0.01" value="5">
+
+        <label style="margin-top:10px">Nombre de convive</label>
+        <input id="convives" type="number" min="0" step="1" value="5">
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
+
+        <label>Temps total passé (heures)</label>
+        <input id="temps" type="number" min="0" step="0.25" value="6">
+
+        <label style="margin-top:10px">Taux horaire (€ / heure)</label>
+        <input id="taux" type="number" min="0" step="0.5" value="25">
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
+
+        <label style="margin-top:10px">Marge (%)</label>
+        <input id="marge" type="number" min="0" step="5" value="20">
+        
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
+
+        <label>Seuil franchise TVA (modifiable) (€)</label>
+        <input id="seuilTVA" type="number" min="0" step="1" value="33200">
+
+        <div style="display:flex;gap: 2rem;margin-top:10px;">
+          <div style="flex:1">
+            <label>CA annuel estimé (€)</label>
+            <input id="caAnnuel" type="number" min="0" step="1" value="20000">
+            <div class="small muted">Utilisé pour déterminer franchise TVA (modifiable).</div>
+          </div>
+          <div style="width:160px">
+            <label>TVA (%)</label>
+            <input id="tvaRate" type="number" min="0" step="0.1" value="20">
+            <div class="small muted">Taux appliqué si assujetti.</div>
+          </div>
+        </div>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
+
+        <label>Charges sociales (%)</label>
+        <input id="chargesRate" type="number" min="0" step="0.1" value="23">
+
+        <label style="margin-top:10px">Choix impôt sur le revenu</label>
+        <select id="irMode">
+          <option value="liberatoire">Versement libératoire (2.2% prestations)</option>
+          <option value="classique">Imposition classique (abattement)</option>
+        </select>
+
+        <div id="liberaOptions" style="margin-top:8px">
+          <label>Pourcentage versement libératoire (%)</label>
+          <input id="libRate" type="number" min="0" step="0.01" value="2.2">
+        </div>
+
+        <div id="classiqueOptions" style="display:none;margin-top:8px">
+          <label>Abattement forfaitaire (%)</label>
+          <input id="abattement" type="number" min="0" step="0.1" value="34">
+          <label style="margin-top:6px">Tranche d'imposition pour simulation (%)</label>
+          <select id="trancheIR">
+            <option value="0">0 %</option>
+            <option value="11" selected>11 %</option>
+            <option value="30">30 %</option>
+            <option value="41">41 %</option>
+          </select>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button id="calcBtn" class="btn">Calculer</button>
+          <button id="resetBtn" class="btn secondary">Réinitialiser</button>
+        </div>
+
+        <p class="foot">Astuce : laisse le CA annuel bas pour rester en franchise TVA<br>— ou augmente-le pour voir le passage au régime TVA.</p>
+      </div>
+
+      <!-- RIGHT : Results -->
+      <div class="card" id="resultCard">
+        <h3>2) Résultat & décomposition</h3>
+        <div id="summary" style="margin-top:8px">
+          <!-- dynamic -->
+        </div>
+
+        <div class="breakdown" id="breakdown"></div>
+
+        <div style="margin-top:12px">
+          <button id="copyBtn" class="btn secondary">Copier le résumé <span class="feedback"></span> </button>
+          <button id="pdfBtn" class="btn primary">Exporter en PDF</button>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      Calculateur local — sauvegarde pas de données. Vérifie les taux officiels (cotisations / TVA) régulièrement.
+    </footer>
+  </div>
+
+  <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+  <!--Main js file-->
+    <script src="index.js"></script>
+</body>
+</html>
