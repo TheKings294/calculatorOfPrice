@@ -12,9 +12,78 @@ function percent(x){
     return num + '%';
 }
 
+function addRow(tableId) {
+    const tbody = document.getElementById(tableId).querySelector("tbody");
+    const row = document.createElement("tr");
+    row.innerHTML = `
+    <td><input type="text" class="form-control" placeholder="Nom"></td>
+    <td><input type="number" class="form-control prix" step="0.01" min="0" value="0"></td>
+    <td><input type="number" class="form-control quantite" step="1" min="0" value="0"></td>
+    <td class="total">0.00</td>
+    <td><button class="btn btn-sm btn-danger" onclick="this.closest('tr').remove(); updateTotals();">✖</button></td>
+  `;
+    tbody.appendChild(row);
+    row.querySelectorAll("input").forEach(i => i.addEventListener("input", () => updateTotals()));
+}
+
+function addRowBoisson() {
+    const tbody = document.getElementById("boissonsTable").querySelector("tbody");
+    const row = document.createElement("tr");
+    row.innerHTML = `
+    <td><input type="text" class="form-control" placeholder="Nom"></td>
+    <td><input type="number" class="form-control prixBouteille" step="0.01" min="0" value="0"></td>
+    <td><input type="number" class="form-control quantiteBouteille" step="1" min="0" value="0"></td>
+    <td class="total">0.00</td>
+    <td><button class="btn btn-sm btn-danger" onclick="this.closest('tr').remove(); updateTotals();">✖</button></td>
+  `;
+    tbody.appendChild(row);
+    row.querySelectorAll("input").forEach(i => i.addEventListener("input", () => updateTotals()));
+}
+
+function updateTotals() {
+    let totalEntrees = calcSection("entreesTable");
+    let totalPlats = calcSection("platsTable");
+    let totalDesserts = calcSection("dessertsTable");
+    let totalBoissons = calcSectionBoissons();
+    let grandTotal = totalEntrees + totalPlats + totalDesserts + totalBoissons;
+
+    document.getElementById("totalEntrees").textContent = totalEntrees.toFixed(2);
+    document.getElementById("totalPlats").textContent = totalPlats.toFixed(2);
+    document.getElementById("totalDesserts").textContent = totalDesserts.toFixed(2);
+    document.getElementById("totalBoissons").textContent = totalBoissons.toFixed(2);
+    document.getElementById("matiere").value = grandTotal.toFixed(2);
+}
+
+function calcSection(tableId) {
+    let total = 0;
+    document.querySelectorAll(`#${tableId} tbody tr`).forEach(row => {
+        let prix = parseFloat(row.querySelector(".prix").value) || 0;
+        let qte = parseFloat(row.querySelector(".quantite").value) || 0;
+        let cout = (prix / 1000) * qte; // prix/kg * grammes
+        row.querySelector(".total").textContent = cout.toFixed(2);
+        total += cout;
+    });
+    return total;
+}
+
+function calcSectionBoissons() {
+    let total = 0;
+    document.querySelectorAll("#boissonsTable tbody tr").forEach(row => {
+        let prix = parseFloat(row.querySelector(".prixBouteille").value) || 0;
+        let qte = parseFloat(row.querySelector(".quantiteBouteille").value) || 0;
+        let cout = prix * qte;
+        row.querySelector(".total").textContent = cout.toFixed(2);
+        total += cout;
+    });
+    return total;
+}
+
 // ---------- Elements ----------
 const calcBtn = $('calcBtn'), resetBtn = $('resetBtn'), copyBtn = $('copyBtn');
 const irMode = $('irMode'), liberaOptions = $('liberaOptions'), classiqueOptions = $('classiqueOptions');
+const toggleCost = $('menus');
+const advenceSection = $('advence');
+
 
 const feedback = copyBtn.querySelector('.feedback');
 
@@ -23,6 +92,12 @@ irMode.addEventListener('change', () => {
     if(irMode.value === 'liberatoire'){ liberaOptions.style.display='block'; classiqueOptions.style.display='none'; }
     else { liberaOptions.style.display='none'; classiqueOptions.style.display='block'; }
 });
+
+toggleCost.addEventListener('change', () => {
+    advenceSection.style.display = toggleCost.checked ? 'block' : 'none';
+    document.querySelector('#matiere').value = 0;
+    document.querySelector('#matiere').disabled = toggleCost.checked;
+})
 
 // Calculate function
 function calculate() {
@@ -118,7 +193,7 @@ function calculate() {
 
     // Render lines
     breakdownEl.innerHTML = lines.map(l => `
-      <div class="line ${l.total ? 'totalLine' : ''}">
+      <div class="line ${l.total ? 'totalLine' : ''} d-flex justify-content-between mb-2">
         <div style="color:${l.total? 'var(--accent)':'inherit'}">${l.k}</div>
         <div style="font-weight:${l.total?800:600}; color:${l.v.startsWith('-')? 'var(--danger)':'inherit'}">${l.v}</div>
       </div>
@@ -184,24 +259,31 @@ $('pdfBtn').addEventListener('click', ()=> {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
 
-    doc.text("Simulation Chef Privé (Micro-entreprise)",14,15);
-    doc.autoTable({
-        startY:25,
-        head:[["Élément","Montant"]],
-        body:[
-            ["Coûts directs", money(currentExport.coutDirect)],
-            ["Main d'œuvre", money(currentExport.coutMainOeuvre)],
-            ["Marge", percent(currentExport.marge)],
-            ["CA HT", money(currentExport.caHT)],
-            ["Cotisations sociales", "- "+money(currentExport.cotisations)],
-            ["Net après cotisations", money(currentExport.netApresCotisations)],
-            ["Net final", money(currentExport.netAvecClassique ?? currentExport.netAvecLiberatoire)],
-            ["TVA", money(currentExport.tvaAmount)],
-            ["Prix TTC total", money(currentExport.prixTTC)],
-            ["Prix par convive ("+currentExport.convives+" pers.)", money(currentExport.prixTTC / currentExport.convives)]
-        ]
-    });
-    doc.save('simulation-chef-prive.pdf')
+    const logoUrl = "asset/PrivateChefLogo.webp"
+    const img = new Image();
+    img.src = logoUrl;
+    img.onload = () => {
+        doc.addImage(img, "WEBP", 10, 10, 25, 25);
+
+        doc.text("Simulation Chef Privé (Micro-entreprise)",40,20);
+        doc.autoTable({
+            startY:50,
+            head:[["Élément","Montant"]],
+            body:[
+                ["Coûts directs", money(currentExport.coutDirect)],
+                ["Main d'œuvre", money(currentExport.coutMainOeuvre)],
+                ["Marge", percent(currentExport.marge)],
+                ["CA HT", money(currentExport.caHT)],
+                ["Cotisations sociales", "- "+money(currentExport.cotisations)],
+                ["Net après cotisations", money(currentExport.netApresCotisations)],
+                ["Net final", money(currentExport.netAvecClassique ?? currentExport.netAvecLiberatoire)],
+                ["TVA", money(currentExport.tvaAmount)],
+                ["Prix TTC total", money(currentExport.prixTTC)],
+                ["Prix par convive ("+currentExport.convives+" pers.)", money(currentExport.prixTTC / currentExport.convives)]
+            ]
+        });
+        doc.save('simulation-chef-prive.pdf')
+    }
 })
 
 // Auto-calc initial

@@ -1,136 +1,287 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Calculateur Prix — Chef Privé (Micro-entreprise)</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Calculateur Prix — Chef Privé (Micro-entreprise)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>Calculateur prix — Chef privé (Micro-entreprise)</h1>
-        <p class="lead">Entre tes coûts & temps → le site te donne le prix HT/TTC et un détail des charges.</p>
-      </div>
-      <div style="margin-left:auto">
-        <span class="tag">Micro-entreprise</span>
-      </div>
+<body class="bg-light">
+
+    <div class="container my-4">
+    <!-- HEADER -->
+    <header class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+        <div>
+            <h1 class="h4 mb-1 fs-2">Calculateur prix — Chef privé (Micro-entreprise)</h1>
+            <p class="mb-0 small text-muted">Entre tes coûts & temps → le site te donne le prix HT/TTC et un détail des charges.</p>
+        </div>
+        <span class="badge bg-primary p-2">Micro-entreprise</span>
     </header>
 
-    <div class="grid">
-      <!-- LEFT : Inputs -->
-      <div class="card">
-        <h3>1) Entrées</h3>
+    <div class="card shadow-sm m-4" id="advence" style="display: none">
+        <div class="card-body">
+            <h3 class="h5 mb-3">Détail des coûts — Menu</h3>
 
-        <label>Coût matières premières (€)</label>
-        <input id="matiere" type="number" min="0" step="0.01" value="85">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="h5">🥗 Entrées</h3>
+                    <table class="table table-bordered align-middle" id="entreesTable">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Ingrédient</th>
+                            <th>Prix/kg (€)</th>
+                            <th>Quantité (g)</th>
+                            <th>Total (€)</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <button class="btn btn-sm btn-outline-primary" onclick="addRow('entreesTable')">+ Ajouter ingrédient</button>
+                    <p class="mt-2"><strong>Total Entrées :</strong> <span id="totalEntrees">0.00</span> €</p>
+                </div>
+            </div>
 
-        <label style="margin-top:10px">Frais déplacement (€)</label>
-        <input id="deplacement" type="number" min="0" step="0.01" value="10">
+            <!-- SECTION PLATS -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="h5">🍲 Plats</h3>
+                    <table class="table table-bordered align-middle" id="platsTable">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Ingrédient</th>
+                            <th>Prix/kg (€)</th>
+                            <th>Quantité (g)</th>
+                            <th>Total (€)</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <button class="btn btn-sm btn-outline-primary" onclick="addRow('platsTable')">+ Ajouter ingrédient</button>
+                    <p class="mt-2"><strong>Total Plats :</strong> <span id="totalPlats">0.00</span> €</p>
+                </div>
+            </div>
 
-        <label style="margin-top:10px">Frais divers (emballages, boissons...) (€)</label>
-        <input id="divers" type="number" min="0" step="0.01" value="5">
+            <!-- SECTION FROMAGE -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="h5">🧀 Fromage</h3>
+                    <table class="table table-bordered align-middle" id="fromageTable">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Ingrédient</th>
+                            <th>Prix/kg (€)</th>
+                            <th>Quantité (g)</th>
+                            <th>Total (€)</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <button class="btn btn-sm btn-outline-primary" onclick="addRow('fromageTable')">+ Ajouter ingrédient</button>
+                    <p class="mt-2"><strong>Total Plats :</strong> <span id="totalFromage">0.00</span> €</p>
+                </div>
+            </div>
 
-        <label style="margin-top:10px">Nombre de convive</label>
-        <input id="convives" type="number" min="0" step="1" value="5">
+            <!-- SECTION DESSERTS -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="h5">🍰 Desserts</h3>
+                    <table class="table table-bordered align-middle" id="dessertsTable">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Ingrédient</th>
+                            <th>Prix/kg (€)</th>
+                            <th>Quantité (g)</th>
+                            <th>Total (€)</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <button class="btn btn-sm btn-outline-primary" onclick="addRow('dessertsTable')">+ Ajouter ingrédient</button>
+                    <p class="mt-2"><strong>Total Desserts :</strong> <span id="totalDesserts">0.00</span> €</p>
+                </div>
+            </div>
 
-        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
-
-        <label>Temps total passé (heures)</label>
-        <input id="temps" type="number" min="0" step="0.25" value="6">
-
-        <label style="margin-top:10px">Taux horaire (€ / heure)</label>
-        <input id="taux" type="number" min="0" step="0.5" value="25">
-
-        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
-
-        <label style="margin-top:10px">Marge (%)</label>
-        <input id="marge" type="number" min="0" step="5" value="20">
-        
-        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
-
-        <label>Seuil franchise TVA (modifiable) (€)</label>
-        <input id="seuilTVA" type="number" min="0" step="1" value="33200">
-
-        <div style="display:flex;gap: 2rem;margin-top:10px;">
-          <div style="flex:1">
-            <label>CA annuel estimé (€)</label>
-            <input id="caAnnuel" type="number" min="0" step="1" value="20000">
-            <div class="small muted">Utilisé pour déterminer franchise TVA (modifiable).</div>
-          </div>
-          <div style="width:160px">
-            <label>TVA (%)</label>
-            <input id="tvaRate" type="number" min="0" step="0.1" value="20">
-            <div class="small muted">Taux appliqué si assujetti.</div>
-          </div>
+            <!-- SECTION BOISSONS -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="h5">🍷 Boissons</h3>
+                    <table class="table table-bordered align-middle" id="boissonsTable">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Boisson</th>
+                            <th>Prix/bouteille (€)</th>
+                            <th>Nombre</th>
+                            <th>Total (€)</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <button class="btn btn-sm btn-outline-primary" onclick="addRowBoisson()">+ Ajouter boisson</button>
+                    <p class="mt-2"><strong>Total Boissons :</strong> <span id="totalBoissons">0.00</span> €</p>
+                </div>
+            </div>
         </div>
-
-        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
-
-        <label>Charges sociales (%)</label>
-        <input id="chargesRate" type="number" min="0" step="0.1" value="23">
-
-        <label style="margin-top:10px">Choix impôt sur le revenu</label>
-        <select id="irMode">
-          <option value="liberatoire">Versement libératoire (2.2% prestations)</option>
-          <option value="classique">Imposition classique (abattement)</option>
-        </select>
-
-        <div id="liberaOptions" style="margin-top:8px">
-          <label>Pourcentage versement libératoire (%)</label>
-          <input id="libRate" type="number" min="0" step="0.01" value="2.2">
-        </div>
-
-        <div id="classiqueOptions" style="display:none;margin-top:8px">
-          <label>Abattement forfaitaire (%)</label>
-          <input id="abattement" type="number" min="0" step="0.1" value="34">
-          <label style="margin-top:6px">Tranche d'imposition pour simulation (%)</label>
-          <select id="trancheIR">
-            <option value="0">0 %</option>
-            <option value="11" selected>11 %</option>
-            <option value="30">30 %</option>
-            <option value="41">41 %</option>
-          </select>
-        </div>
-
-        <div style="display:flex;gap:8px;margin-top:14px">
-          <button id="calcBtn" class="btn">Calculer</button>
-          <button id="resetBtn" class="btn secondary">Réinitialiser</button>
-        </div>
-
-        <p class="foot">Astuce : laisse le CA annuel bas pour rester en franchise TVA<br>— ou augmente-le pour voir le passage au régime TVA.</p>
-      </div>
-
-      <!-- RIGHT : Results -->
-      <div class="card" id="resultCard">
-        <h3>2) Résultat & décomposition</h3>
-        <div id="summary" style="margin-top:8px">
-          <!-- dynamic -->
-        </div>
-
-        <div class="breakdown" id="breakdown"></div>
-
-        <div style="margin-top:12px">
-          <button id="copyBtn" class="btn secondary">Copier le résumé <span class="feedback"></span> </button>
-          <button id="pdfBtn" class="btn primary">Exporter en PDF</button>
-        </div>
-
-      </div>
     </div>
 
-    <footer>
-      Calculateur local — sauvegarde pas de données. Vérifie les taux officiels (cotisations / TVA) régulièrement.
-        <br>
-      © Antoine GONSARD 2025 <a href="https://www.github.com/TheKings294">GitHub</a>
-    </footer>
-  </div>
+    <div class="row g-3">
+        <!-- LEFT : Inputs -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 mb-3">1) Entrées</h3>
 
-  <!-- jsPDF -->
+                    <div class="mb-3">
+                        <label class="form-label">Coût matières premières (€)</label>
+                        <input id="matiere" type="number" class="form-control" min="0" step="0.01" value="0">
+                    </div>
+
+                    <div class="mb-3 d-flex justify-content-between">
+                        <label class="form-label">Gestion des couts avancé :</label>
+                        <input id="menus" type="checkbox" class="form-check-input">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Frais déplacement (€)</label>
+                        <input id="deplacement" type="number" class="form-control" min="0" step="0.01" value="10">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Frais divers (emballages, boissons...) (€)</label>
+                        <input id="divers" type="number" class="form-control" min="0" step="0.01" value="5">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Convives</label>
+                        <input id="convives" type="number" class="form-control" min="0" step="1" value="5">
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <label class="form-label">Marge</label>
+                        <input id="marge" type="number" class="form-control" min="0" step="1" value="20">
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <label class="form-label">Temps total passé (heures)</label>
+                        <input id="temps" type="number" class="form-control" min="0" step="0.25" value="6">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Taux horaire (€ / heure)</label>
+                        <input id="taux" type="number" class="form-control" min="0" step="0.5" value="25">
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <label class="form-label">Seuil franchise TVA (modifiable) (€)</label>
+                        <input id="seuilTVA" type="number" class="form-control" min="0" step="1" value="33200">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col">
+                            <label class="form-label">CA annuel estimé (€)</label>
+                            <input id="caAnnuel" type="number" class="form-control" min="0" step="1" value="20000">
+                            <div class="form-text">Utilisé pour déterminer franchise TVA (modifiable).</div>
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label">TVA (%)</label>
+                            <input id="tvaRate" type="number" class="form-control" min="0" step="0.1" value="20">
+                            <div class="form-text">Taux appliqué si assujetti.</div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <label class="form-label">Charges sociales (%)</label>
+                        <input id="chargesRate" type="number" class="form-control" min="0" step="0.1" value="23">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Choix impôt sur le revenu</label>
+                        <select id="irMode" class="form-select">
+                            <option value="liberatoire">Versement libératoire (2.2% prestations)</option>
+                            <option value="classique">Imposition classique (abattement)</option>
+                        </select>
+                    </div>
+
+                    <div id="liberaOptions" class="mb-3">
+                        <label class="form-label">Pourcentage versement libératoire (%)</label>
+                        <input id="libRate" type="number" class="form-control" min="0" step="0.01" value="2.2">
+                    </div>
+
+                    <div id="classiqueOptions" class="mb-3" style="display:none">
+                        <label class="form-label">Abattement forfaitaire (%)</label>
+                        <input id="abattement" type="number" class="form-control" min="0" step="0.1" value="34">
+
+                        <label class="form-label mt-2">Tranche d'imposition pour simulation (%)</label>
+                        <select id="trancheIR" class="form-select">
+                            <option value="0">0 %</option>
+                            <option value="11" selected>11 %</option>
+                            <option value="30">30 %</option>
+                            <option value="41">41 %</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <button id="calcBtn" class="btn btn-primary">Calculer</button>
+                        <button id="resetBtn" class="btn btn-secondary">Réinitialiser</button>
+                    </div>
+
+                    <p class="text-muted small mt-3">
+                        Astuce : laisse le CA annuel bas pour rester en franchise TVA<br>
+                        — ou augmente-le pour voir le passage au régime TVA.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT : Results -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm" id="resultCard">
+                <div class="card-body">
+                    <h3 class="h5 mb-3">2) Résultat & décomposition</h3>
+                    <div id="summary" class="mb-3"><!-- dynamic --></div>
+                    <div id="breakdown" class="small"></div>
+
+                    <div class="mt-3">
+                        <button id="copyBtn" class="btn btn-outline-secondary btn-sm">Copier le résumé</button>
+                        <button id="pdfBtn" class="btn btn-primary btn-sm">Enregister le PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-muted small mt-4 pt-3 border-top">
+        Calculateur local — ne sauvegarde pas de données. Vérifie les taux officiels (cotisations / TVA) régulièrement.
+        <br>
+        © Antoine GONSARD - <a href="https://www.github.com/TheKings294">GitHub</a>
+    </footer>
+</div>
+
+    <!--Bootstrap-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+              integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!-- jsPDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
 
-  <!--Main js file-->
+    <!--Main js file-->
     <script src="index.js"></script>
 </body>
 </html>
