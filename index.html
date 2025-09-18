@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="favicon.ico" type="image/x-icon" />
 </head>
-<body class="bg-light">
+<body data-bs-theme="light">
 
     <div class="container my-4">
     <!-- HEADER -->
@@ -19,13 +19,17 @@
             <p class="mb-0 small text-muted">Entre tes coûts & temps → le site te donne le prix HT/TTC et un détail des charges.</p>
         </div>
         <span class="badge bg-primary p-2">Micro-entreprise</span>
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="themeToggle">
+            <label class="form-check-label" for="themeToggle">🌙</label>
+        </div>
     </header>
 
-    <div class="card shadow-sm m-4" id="advence" style="display: none">
+    <div class="card bg-body text-body shadow-sm m-4" id="advence" style="display: none">
         <div class="card-body">
             <h3 class="h5 mb-3">Détail des coûts — Menu</h3>
 
-            <div class="card mb-4">
+            <div class="card bg-body text-body mb-4">
                 <div class="card-body">
                     <h3 class="h5">🥗 Entrées</h3>
                     <table class="table table-bordered align-middle" id="entreesTable">
@@ -46,7 +50,7 @@
             </div>
 
             <!-- SECTION PLATS -->
-            <div class="card mb-4">
+            <div class="card bg-body text-body mb-4">
                 <div class="card-body">
                     <h3 class="h5">🍲 Plats</h3>
                     <table class="table table-bordered align-middle" id="platsTable">
@@ -67,7 +71,7 @@
             </div>
 
             <!-- SECTION FROMAGE -->
-            <div class="card mb-4">
+            <div class="card bg-body text-body mb-4">
                 <div class="card-body">
                     <h3 class="h5">🧀 Fromage</h3>
                     <table class="table table-bordered align-middle" id="fromageTable">
@@ -88,7 +92,7 @@
             </div>
 
             <!-- SECTION DESSERTS -->
-            <div class="card mb-4">
+            <div class="card bg-body text-body mb-4">
                 <div class="card-body">
                     <h3 class="h5">🍰 Desserts</h3>
                     <table class="table table-bordered align-middle" id="dessertsTable">
@@ -109,7 +113,7 @@
             </div>
 
             <!-- SECTION BOISSONS -->
-            <div class="card mb-4">
+            <div class="card bg-body text-body mb-4">
                 <div class="card-body">
                     <h3 class="h5">🍷 Boissons</h3>
                     <table class="table table-bordered align-middle" id="boissonsTable">
@@ -134,7 +138,7 @@
     <div class="row g-3">
         <!-- LEFT : Inputs -->
         <div class="col-lg-6">
-            <div class="card shadow-sm">
+            <div class="card bg-body text-body shadow-sm">
                 <div class="card-body">
                     <h3 class="h5 mb-3">1) Entrées</h3>
 

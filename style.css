@@ -1,22 +1,13 @@
 :root{
-    --bg:#f7fafc; --card:#fff; --accent:#0b74de; --muted:#6b7280;
+    --bg: #f7fafc;
+    --card: #fff;
+    --text: #0f172a;
+    --muted: #6b7280;
+    --input-bg: #fff;
+    --input-text: #0f172a;
+    --input-border: #e6e9ef;
     --success:#10b981; --danger:#ef4444;
     font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
-}
-.feedback {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    font-size: 18px;
-    pointer-events: none;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-    opacity: 0;
-}
-
-.feedback.show {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 1;
 }
 a {
     color: var(--muted);
@@ -25,5 +16,8 @@ a:hover {
     color: var(--muted);
 }
 a:active {
+    color: var(--muted);
+}
+.muted, .small {
     color: var(--muted);
 }

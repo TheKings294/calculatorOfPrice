@@ -78,6 +78,27 @@ function calcSectionBoissons() {
     return total;
 }
 
+const toggle = document.getElementById('themeToggle');
+const body = document.body;
+
+
+// Load saved theme
+if (localStorage.getItem('theme') === 'dark') {
+    body.setAttribute('data-bs-theme', 'dark');
+    toggle.checked = true;
+}
+
+// Switch event
+toggle.addEventListener('change', () => {
+    if (toggle.checked) {
+        body.setAttribute('data-bs-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+    } else {
+        body.setAttribute('data-bs-theme', 'light');
+        localStorage.setItem('theme', 'light');
+    }
+});
+
 // ---------- Elements ----------
 const calcBtn = $('calcBtn'), resetBtn = $('resetBtn'), copyBtn = $('copyBtn');
 const irMode = $('irMode'), liberaOptions = $('liberaOptions'), classiqueOptions = $('classiqueOptions');
